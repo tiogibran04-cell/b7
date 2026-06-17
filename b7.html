@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Perbankan Syariah - Tio Gibran</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #00a65a;
+    --primary-dark: #007a42;
+    --gold-accent: #f3c623;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --danger-color: #e74c3c;
+    --success-color: #00b894;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at top left, #e8f5e9 0%, transparent 40%),
+                      radial-gradient(circle at bottom right, #fff9e6 0%, transparent 40%);
+}
+
+.bank-app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.app-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    padding: 2rem 1.5rem 3rem;
+    color: white;
+    position: relative;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--gold-accent);
+    border-radius: 6px;
+    transform: rotate(45deg);
+}
+
+.ojk-badge {
+    font-size: 0.65rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.account-info {
+    margin-bottom: 0.5rem;
+}
+
+.greeting {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 0.2rem;
+}
+
+.account-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.balance-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: -2rem 1.5rem 1.5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 10;
+}
+
+.balance-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.account-type {
+    color: var(--primary-color);
+    background: rgba(0, 166, 90, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+}
+
+.balance-amount {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0 0 1rem 0;
+    letter-spacing: -1px;
+}
+
+.limit-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #dfe6e9;
+    color: var(--text-muted);
+}
+
+.action-section {
+    padding: 0 1.5rem 2rem;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.currency-prefix {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.1rem;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 1.2rem 1rem 1.2rem 3.5rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 166, 90, 0.1);
+}
+
+.btn-withdraw {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1.2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-withdraw:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 166, 90, 0.2);
+}
+
+.notification {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.notification.error {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--danger-color);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+.notification.success {
+    background: rgba(0, 184, 148, 0.1);
+    color: var(--primary-dark);
+    border: 1px solid rgba(0, 184, 148, 0.2);
+}
+</style>
+</head>
+<body>
+
+<div class="bank-app">
+    <div class="app-header">
+        <div class="top-bar">
+            <div class="brand"><div class="brand-icon"></div> BSN Mobile</div>
+            <div class="ojk-badge">Diawasi OJK</div>
+        </div>
+        <div class="account-info">
+            <div class="greeting">Selamat Datang,</div>
+            <h2 class="account-name">Tio Gibran</h2>
+        </div>
+    </div>
+
+    <div class="balance-card">
+        <div class="balance-label">
+            Total Saldo <span class="account-type">Mudharabah</span>
+        </div>
+        <h1 class="balance-amount" id="displayBalance">Rp 0</h1>
+        <div class="limit-info">
+            <span>Sisa Limit Penarikan:</span>
+            <strong id="displayLimit">Rp 0</strong>
+        </div>
+    </div>
+
+    <div class="action-section">
+        <h3 class="section-title">Penarikan Tunai</h3>
+        <div class="input-group">
+            <span class="currency-prefix">Rp</span>
+            <input type="number" id="inputAmount" placeholder="Masukkan nominal..." autocomplete="off">
+        </div>
+        <button class="btn-withdraw" id="btnTarik">Tarik Dana</button>
+        
+        <div id="notifBox" class="notification"></div>
+    </div>
+</div>
+
+<script>
+class BankAccount {
+    constructor(balance, withdrawLimit) {
+        this.balance = balance;
+        this.withdrawLimit = withdrawLimit;
+    }
+
+    set withdraw(amount) {
+        if (amount > this.withdrawLimit) {
+            throw new Error("Transaksi Ditolak: Nominal melebihi limit penarikan harian.");
+        }
+        this.balance -= amount;
+    }
+}
+
+const rekeningTio = new BankAccount(12500000, 5000000);
+
+class BankInterface {
+    static init() {
+        BankInterface.updateUI();
+        document.getElementById('btnTarik').addEventListener('click', BankInterface.handleWithdrawal);
+    }
+
+    static formatRupiah(number) {
+        return new Intl.NumberFormat('id-ID').format(number);
+    }
+
+    static updateUI() {
+        document.getElementById('displayBalance').textContent = `Rp ${BankInterface.formatRupiah(rekeningTio.balance)}`;
+        document.getElementById('displayLimit').textContent = `Rp ${BankInterface.formatRupiah(rekeningTio.withdrawLimit)}`;
+    }
+
+    static showNotification(message, type) {
+        const notifBox = document.getElementById('notifBox');
+        notifBox.textContent = message;
+        notifBox.className = `notification show ${type}`;
+        
+        setTimeout(() => {
+            notifBox.classList.remove('show');
+        }, 3500);
+    }
+
+    static handleWithdrawal() {
+        const inputEl = document.getElementById('inputAmount');
+        const amountToWithdraw = parseFloat(inputEl.value);
+
+        if (isNaN(amountToWithdraw) || amountToWithdraw <= 0) {
+            BankInterface.showNotification("Harap masukkan nominal yang valid.", "error");
+            return;
+        }
+
+        try {
+            rekeningTio.withdraw = amountToWithdraw;
+            
+            BankInterface.updateUI();
+            inputEl.value = '';
+            BankInterface.showNotification(`Berhasil menarik dana sebesar Rp ${BankInterface.formatRupiah(amountToWithdraw)}`, "success");
+            
+            console.log(`[SYSTEM LOG] Penarikan Rp ${amountToWithdraw} sukses. Sisa saldo: Rp ${rekeningTio.balance}`);
+            
+        } catch (error) {
+            BankInterface.showNotification(error.message, "error");
+            console.error(`[SYSTEM ERROR] ${error.message}`);
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', BankInterface.init);
+</script>
+
+</body>
+</html>
